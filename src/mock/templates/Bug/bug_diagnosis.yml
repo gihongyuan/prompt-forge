@@ -1,0 +1,101 @@
+key: bug_diagnosis
+category: Bug
+title: Bug 排查
+description: 填写以下信息，生成结构化调试提示词，用于 Claude Code 进行 Bug 排查与修复。
+
+fields:
+  - key: severity
+    label: 严重程度
+    type: radio
+    required: true
+    default: major
+    options:
+      - { value: critical, label: 致命 }
+      - { value: major, label: 严重 }
+      - { value: minor, label: 一般 }
+
+  - key: modules
+    label: 涉及模块
+    type: checkbox
+    separator: '、'
+    options:
+      - { value: api, label: API 层 }
+      - { value: db, label: 数据库 }
+      - { value: job, label: 定时任务 }
+      - { value: job, label: 外部服务 }
+
+  - key: occurred_at
+    label: 首次发现时间
+    type: date
+    description: 用于关联部署/变更记录。
+
+  - key: bug_description
+    label: Bug 描述
+    type: textarea
+    required: true
+    description: 概述 Bug 表现、触发条件、影响范围。
+
+  - key: reproduction_steps
+    label: 复现步骤
+    type: textarea
+
+  - key: expected_result
+    label: 预期结果
+    type: textarea
+
+  - key: actual_result
+    label: 实际结果
+    type: textarea
+
+  - key: api_info
+    label: API 信息
+    type: textarea
+    description: 若与接口无关可留空。
+
+  - key: error_stack_trace
+    label: 错误栈跟踪
+    type: textarea
+
+output: |
+  ## Bug 报告
+
+  - **严重程度**：{{severity}}
+  {{#modules}}- **涉及模块**：{{modules}}
+  {{/modules}}{{#occurred_at}}- **首次发现**：{{occurred_at}}
+  {{/occurred_at}}
+
+  ### Bug 描述
+
+  {{bug_description}}
+
+  {{#reproduction_steps}}
+  ### 复现步骤
+
+  {{reproduction_steps}}
+  {{/reproduction_steps}}
+
+  {{#expected_result}}
+  ### 预期结果
+
+  {{expected_result}}
+  {{/expected_result}}
+
+  {{#actual_result}}
+  ### 实际结果
+
+  {{actual_result}}
+  {{/actual_result}}
+
+  {{#api_info}}
+  ### API 信息
+
+  {{api_info}}
+  {{/api_info}}
+
+  {{#error_stack_trace}}
+  ### 错误栈跟踪
+
+  ```
+  {{error_stack_trace}}
+  ```
+  {{/error_stack_trace}}

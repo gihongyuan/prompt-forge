@@ -1,0 +1,34 @@
+key: constraints
+category: Prompt
+title: 约束清单
+description: 明确「必须做 / 禁止做」的输出约束，避免发散。
+
+fields:
+  - key: must_do
+    label: 必须做
+    type: textarea
+    required: true
+    placeholder: |
+      - 用中文回答
+      - 引用源码时附文件路径与行号
+
+  - key: must_not
+    label: 禁止做
+    type: textarea
+    required: false
+    placeholder: |
+      - 不编造 API
+      - 不修改用户未授权的文件
+
+output: |
+  ### 约束
+
+  **必须做：**
+
+  {{must_do}}
+
+  {{#must_not}}
+  **禁止做：**
+
+  {{must_not}}
+  {{/must_not}}

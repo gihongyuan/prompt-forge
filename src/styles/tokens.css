@@ -1,0 +1,122 @@
+/**
+ * Design tokens — Apple HIG inspired.
+ * Light is the default; dark mode is activated by `[data-theme="dark"]` on <html>.
+ * Every visual value used by the app must come from a variable here.
+ */
+:root {
+  /* ─── Surfaces (light) ────────────────────────────────────────── */
+  --surface-canvas: #f5f5f7; /* page bg */
+  --surface-elevated: rgba(255, 255, 255, 0.72); /* glass panels */
+  --surface-elevated-solid: #ffffff; /* opaque fallback */
+  --surface-overlay: rgba(255, 255, 255, 0.82); /* modals */
+  --surface-sunken: #eceef2; /* inputs, textarea */
+  --surface-hover: rgba(0, 0, 0, 0.04);
+  --surface-scrim: rgba(15, 17, 22, 0.3);
+
+  /* ─── Text ────────────────────────────────────────────────────── */
+  --text-primary: #1d1d1f;
+  --text-secondary: #4b4b50;
+  --text-tertiary: #8a8a8f;
+  --text-disabled: #c5c5c9;
+  --text-on-accent: #ffffff;
+
+  /* ─── Borders ─────────────────────────────────────────────────── */
+  --border-subtle: rgba(0, 0, 0, 0.08);
+  --border-strong: rgba(0, 0, 0, 0.14);
+  --border-focus: var(--accent);
+
+  /* ─── Accent (sparingly) ──────────────────────────────────────── */
+  --accent: #0a84ff; /* iOS / macOS system blue */
+  --accent-hover: #0070e0;
+  --accent-soft: rgba(10, 132, 255, 0.12);
+  --accent-ring: rgba(10, 132, 255, 0.32);
+
+  /* ─── Semantic ────────────────────────────────────────────────── */
+  --danger: #ff3b30;
+  --danger-soft: rgba(255, 59, 48, 0.1);
+  --success: #34c759;
+
+  /* ─── Typography ──────────────────────────────────────────────── */
+  --font-display:
+    -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', 'Noto Sans SC', system-ui,
+    sans-serif;
+  --font-text:
+    -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Noto Sans SC', system-ui,
+    sans-serif;
+  --font-mono: 'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --fs-xs: 11px;
+  --fs-sm: 12.5px;
+  --fs-md: 14px;
+  --fs-lg: 16px;
+  --fs-xl: 20px;
+  --fs-2xl: 28px;
+
+  --lh-tight: 1.25;
+  --lh-normal: 1.5;
+  --lh-relaxed: 1.7;
+
+  /* ─── Spacing (4-pt grid) ─────────────────────────────────────── */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* ─── Radii ───────────────────────────────────────────────────── */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* ─── Blur & shadow ───────────────────────────────────────────── */
+  --blur-soft: 24px;
+  --blur-strong: 40px;
+  --blur-scrim: 12px;
+  --shadow-glass:
+    0 1px 0 rgba(255, 255, 255, 0.5) inset, 0 1px 2px rgba(16, 24, 40, 0.04),
+    0 8px 24px -8px rgba(16, 24, 40, 0.1);
+  --shadow-overlay:
+    0 32px 64px -16px rgba(16, 24, 40, 0.32), 0 1px 0 rgba(255, 255, 255, 0.6) inset;
+
+  /* ─── Motion ──────────────────────────────────────────────────── */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+}
+
+/* ─── Dark mode ─────────────────────────────────────────────────── */
+[data-theme='dark'] {
+  --surface-canvas: #0b0b0d;
+  --surface-elevated: rgba(28, 28, 30, 0.72);
+  --surface-elevated-solid: #1c1c1e;
+  --surface-overlay: rgba(28, 28, 30, 0.82);
+  --surface-sunken: #1a1a1c;
+  --surface-hover: rgba(255, 255, 255, 0.06);
+  --surface-scrim: rgba(0, 0, 0, 0.56);
+
+  --text-primary: #f5f5f7;
+  --text-secondary: #b8b8bd;
+  --text-tertiary: #7d7d82;
+  --text-disabled: #48484a;
+  --text-on-accent: #ffffff;
+
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+
+  --accent: #0a84ff;
+  --accent-hover: #409cff;
+  --accent-soft: rgba(10, 132, 255, 0.18);
+  --accent-ring: rgba(10, 132, 255, 0.4);
+
+  --danger: #ff453a;
+  --danger-soft: rgba(255, 69, 58, 0.14);
+
+  --shadow-glass:
+    0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 1px 2px rgba(0, 0, 0, 0.35),
+    0 8px 32px -8px rgba(0, 0, 0, 0.55);
+  --shadow-overlay: 0 32px 64px -16px rgba(0, 0, 0, 0.7), 0 1px 0 rgba(255, 255, 255, 0.08) inset;
+}

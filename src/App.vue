@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import HelloWorld from './components/HelloWorld.vue'
+import WorkbenchView from '@/views/WorkbenchView.vue'
 </script>
 
 <template>
-  <HelloWorld />
+  <WorkbenchView />
 </template>

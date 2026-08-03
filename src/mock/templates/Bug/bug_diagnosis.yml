@@ -22,12 +22,7 @@ fields:
       - { value: api, label: API 层 }
       - { value: db, label: 数据库 }
       - { value: job, label: 定时任务 }
-      - { value: job, label: 外部服务 }
-
-  - key: occurred_at
-    label: 首次发现时间
-    type: date
-    description: 用于关联部署/变更记录。
+      - { value: external, label: 外部服务 }
 
   - key: bug_description
     label: Bug 描述
@@ -60,9 +55,7 @@ output: |
   ## Bug 报告
 
   - **严重程度**：{{severity}}
-  {{#modules}}- **涉及模块**：{{modules}}
-  {{/modules}}{{#occurred_at}}- **首次发现**：{{occurred_at}}
-  {{/occurred_at}}
+  {{#modules}}- **涉及模块**：{{modules}}{{/modules}}
 
   ### Bug 描述
 

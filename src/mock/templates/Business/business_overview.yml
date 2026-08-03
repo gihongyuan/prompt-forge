@@ -1,0 +1,79 @@
+key: business_overview
+category: Business
+title: 业务流程概述
+description: 描述业务流程的整体框架
+
+fields:
+  - key: title
+    label: 业务名称
+    type: input
+    required: true
+
+  - key: desc
+    label: 流程概述
+    type: textarea
+    required: true
+    description: 描述业务具体解决什么问题、面向哪些角色
+
+  - key: limit
+    label: 范围限制
+    type: textarea
+    required: false
+    description: 描述本次要梳理的主流程包含哪些场景
+
+  - key: concept
+    label: 关键概念
+    type: textarea
+    required: false
+    description: 描述业务里的专有名词
+
+  - key: data_object
+    label: 关键数据对象
+    type: textarea
+    required: false
+    description: 描述业务里的主要数据对象
+
+  - key: key_flow
+    label: 关键流程
+    type: textarea
+    required: false
+    description: 描述业务里的关键流程
+
+  - key: participant
+    label: 参与者
+    type: textarea
+    required: false
+    description: 列出主流程中会出场的角色（包括用户、定时任务、数据库、消息队列、外部服务、内部服务等）
+
+output: |
+  ## 业务名称：{{title}}  
+  {{desc}}
+
+  {{#limit}}
+  ### 分析范围
+  {{limit}}
+  {{/limit}}
+
+  {{#concept}}
+  ### 关键概念
+  {{concept}}
+  {{/concept}}
+
+  {{#data_object}}
+  ### 关键数据对象
+  {{data_object}}
+  {{/data_object}}
+
+  {{#key_flow}}
+  ### 关键流程
+  {{key_flow}}
+  {{/key_flow}}
+
+  {{#participant}}
+  ### 参与者
+  {{participant}}
+  {{/participant}}
+
+  ### 主要流程
+
+  ### 分支流程

@@ -1,0 +1,85 @@
+key: business_step
+category: Business
+title: 业务步骤
+description: 描述业务步骤的阶段、作用和接口调用信息
+
+fields:
+  - key: title
+    label: 步骤名称
+    type: input
+    required: true
+
+  - key: desc
+    label: 步骤概述
+    type: textarea
+    required: true
+
+  - key: stage
+    label: 阶段
+    type: input
+    required: true
+
+  - key: type
+    label: 类型
+    type: radio
+    required: true
+    default: api
+    options:
+      - { value: api, label: 接口调用 }
+      - { value: task, label: 定时触发 }
+      - { value: callback, label: 外部回调 }
+
+  - key: caller
+    label: 调用方
+    type: textarea
+    required: false
+
+  - key: callee
+    label: 被调用方
+    type: textarea
+    required: false
+
+  - key: api_path
+    label: API 路径
+    type: textarea
+    required: false
+
+  - key: request
+    label: 请求参数
+    type: textarea
+    required: false
+
+  - key: response
+    label: 响应数据
+    type: textarea
+    required: false
+
+output: |
+
+  #### 步骤：{{title}}
+  {{desc}}
+  ##### 阶段：{{stage}}
+  ##### 类型：{{type}}
+
+  {{#caller}}
+  ##### 调用方：{{caller}}
+  {{/caller}}
+
+  {{#callee}}
+  ##### 被调用方：{{callee}}
+  {{/callee}}
+
+  {{#api_path}}
+  ##### API 路径
+  {{api_path}}
+  {{/api_path}}
+
+  {{#request}}
+  ##### 请求参数
+  {{request}}
+  {{/request}}
+
+  {{#response}}
+  ##### 响应数据
+  {{response}}
+  {{/response}}

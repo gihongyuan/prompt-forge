@@ -62,7 +62,6 @@ watch(
 <style scoped>
 .paper {
   background: var(--surface-elevated);
-  backdrop-filter: blur(var(--blur-soft));
   color: var(--text-primary);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);

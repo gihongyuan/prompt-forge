@@ -52,7 +52,6 @@ const requiredCount = computed(() => props.component.fields.filter((f) => f.requ
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   background: var(--surface-elevated);
-  backdrop-filter: blur(var(--blur-soft));
   cursor: pointer;
   transition:
     border-color var(--duration-fast) var(--ease-out),

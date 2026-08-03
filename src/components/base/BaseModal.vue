@@ -106,7 +106,7 @@ onBeforeUnmount(() => {
       <div v-if="open" class="scrim">
         <div
           ref="dialog"
-          class="dialog glass-overlay"
+          class="dialog"
           role="dialog"
           aria-modal="true"
           :aria-labelledby="titleId"
@@ -137,6 +137,9 @@ onBeforeUnmount(() => {
   border-radius: var(--radius-lg);
   outline: none;
   overflow: hidden;
+  background: var(--surface-elevated-solid);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-overlay);
 }
 
 .modal-enter-active,
